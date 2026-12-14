@@ -207,7 +207,7 @@ function App() {
         </section>
       )}
 
-      {current && <div className="modal-backdrop" role="presentation"><section className="clue-modal" role="dialog" aria-modal="true" aria-labelledby="clue-title"><button className="close" onClick={() => setActiveClue(null)} aria-label="Close clue">×</button><p className="modal-category">{board.categories[activeClue.column].name} · {current.value} points</p><h2 id="clue-title"><MathText>{current.question || 'This question has not been added yet.'}</MathText></h2>{answerVisible ? <div className="answer"><span>ANSWER</span><p><MathText>{current.answer || 'No answer has been added yet.'}</MathText></p></div> : <button className="button reveal" onClick={() => setAnswerVisible(true)}>Reveal answer</button>}</section></div>}
+      {current && <div className="modal-backdrop" role="presentation"><section className="clue-modal" role="dialog" aria-modal="true" aria-labelledby="clue-title"><button className="close" onClick={() => setActiveClue(null)} aria-label="Close clue">×</button><div className="clue-scroll"><p className="modal-category">{board.categories[activeClue.column].name} · {current.value} points</p><h2 id="clue-title"><MathText>{current.question || 'This question has not been added yet.'}</MathText></h2>{answerVisible && <div className="answer"><span>ANSWER</span><p><MathText>{current.answer || 'No answer has been added yet.'}</MathText></p></div>}</div>{!answerVisible && <div className="clue-action"><button className="button reveal" onClick={() => setAnswerVisible(true)}>Reveal answer</button></div>}</section></div>}
     </main>
   )
 }
